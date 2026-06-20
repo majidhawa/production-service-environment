@@ -1,0 +1,14 @@
+[Unit]
+Description=Production Service C
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hawaahmajid.guest/production-service-env/services/service-c
+ExecStart=/usr/bin/node app.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

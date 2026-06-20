@@ -1,0 +1,15 @@
+[Unit]
+Description=Production Service B
+After=network.target production-service-c.service
+Requires=production-service-c.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hawaahmajid.guest/production-service-env/services/service-b
+ExecStart=/usr/bin/node app.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
